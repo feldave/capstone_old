@@ -1,0 +1,615 @@
+/* AdminCss.css */
+
+/* Add these styles to your existing CSS */
+.toolbar-container {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 1;
+  padding-top: 1rem;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.content {
+  padding-top: 0; /* Reduce top padding since toolbar is sticky */
+}
+
+/* Update the existing .toolbar style to include a white background */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex-wrap: wrap;
+  background: var(--card);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.search-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#searchInput {
+  padding: 8px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 14px;
+  min-width: 250px;
+  transition: border-color 0.2s;
+}
+
+#searchInput:focus {
+  outline: none;
+  border-color: var(--brand);
+}
+
+#filterSelect {
+  padding: 8px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 14px;
+  background: white;
+  cursor: pointer;
+}
+
+/* Reset some default styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: rgb(255, 255, 255);
+    display: flex;
+    min-height: 100vh;
+    color: #333;
+}
+
+/* Sidebar styling */
+/* Collapsible Sidebar Styles */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background-color: #f0f0f0;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    overflow-x: hidden;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+
+.sidebar.collapsed {
+    left: -250px; /* Moves it out of view */
+}
+.sidebar-header {
+    padding: 15px;
+    position: relative;
+    height: 60px;
+}
+
+.sidebar-toggle {
+    position: absolute;
+    right: 10px;
+    top: 15px;
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #333;
+}
+
+.sidebar.collapsed .sidebar-toggle i {
+    transform: rotate(0deg);
+}
+
+.sidebar:not(.collapsed) .sidebar-toggle i {
+    transform: rotate(180deg);
+}
+
+.menu, .footer-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu li a, .footer-menu li a {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    color: #333;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.menu li a:hover, .footer-menu li a:hover {
+    background-color: #e0e0e0;
+}
+
+.menu li i, .footer-menu li i {
+    margin-right: 10px;
+    width: 24px;
+    text-align: center;
+}
+
+.sidebar.collapsed .menu-text,
+.sidebar.collapsed .footer-menu .menu-text {
+    display: none;
+}
+
+.sidebar.collapsed .menu li a,
+.sidebar.collapsed .footer-menu li a {
+    justify-content: center;
+    padding: 12px 0;
+}
+
+.main-content {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    transition: all 0.3s ease;
+}
+
+.sidebar.collapsed ~ .main-content {
+    margin-left: 0;
+    width: 100%;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.sidebar h2 {
+    font-size: 24px;
+    margin: 0;
+}
+
+.sidebar hr {
+    border: none;
+    border-top: 1px solid #aaa;
+    margin: 10px 0;
+}
+
+.menu {
+    list-style: none;
+    flex-grow: 1;
+}
+
+.menu li {
+    padding: 10px 0;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.menu li a {
+    text-decoration: none;
+    color: #333;
+    transition: color 0.3s;
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+}
+
+.menu li a:hover {
+    color: green;
+}
+
+.footer-menu {
+    list-style: none;
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid #aaa;
+}
+
+.footer-menu li {
+    margin-bottom: 10px;
+}
+
+.footer-menu li:last-child {
+    margin-bottom: 0;
+}
+
+.footer-menu li a {
+    text-decoration: none;
+    color: #000;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.footer-menu li a:hover {
+    color: green;
+}
+
+/* Dropdown menu styling */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 100%;
+    background-color: #f9f9f9;
+    min-width: 200px;
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+}
+
+.dropdown-content a {
+    color: #333;
+    padding: 10px;
+    display: block;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.dropdown-content a:hover {
+    background-color: #ddd;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.main-content {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    background-color: green;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+}
+
+.time, .employee-info {
+    font-size: 16px;
+}
+
+.employee-info span {
+    display: block;
+}
+
+.content {
+    padding: 20px;
+    flex-grow: 1;
+}
+
+footer {
+    background-color: green;
+    color: white;
+    text-align: right;
+    padding: 10px 20px;
+    font-size: 14px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+}
+
+th {
+    background-color: #f4f4f4;
+}
+
+/* Scrollable table */
+.table-container {
+    overflow-x: auto;
+}
+
+/* Icon styling */
+.menu li i, .footer-menu li i {
+    margin-right: 10px;
+}
+
+.employee-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.employee-photo {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Modal Background Design */
+#addUserModal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+}
+
+#addUserModal .modal-content {
+    background: white;
+    padding: 20px;
+    width: 400px;
+    border-radius: 8px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+    position: relative;
+    margin: auto;
+}
+
+#addUserModal h2 {
+    font-size: 1.5em;
+    margin-bottom: 1em;
+    color: #333;
+    text-align: center;
+}
+
+#addUserModal label {
+    display: block;
+    font-weight: bold;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+#addUserModal input[type="text"],
+#addUserModal select {
+    width: calc(100% - 20px);
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+#addUserModal button[type="submit"] {
+    background-color: green;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+    margin-right: 10px;
+    transition: background-color 0.3s ease;
+}
+
+#addUserModal button[type="submit"]:hover {
+    background-color: darkgreen;
+}
+
+#addUserModal button[type="button"] {
+    background-color: #ccc;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+}
+
+#addUserModal button[type="button"]:hover {
+    background-color: #aaa;
+}
+
+.content {
+    padding: 20px;
+    background-color: #f9f9f9;
+}
+
+.content h1 {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#addUserButton {
+    padding: 10px 20px;
+    background-color: green;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background-color 0.3s ease;
+}
+
+#addUserButton:hover {
+    background-color: darkgreen;
+}
+
+.table-container {
+    overflow-x: auto;
+    background-color: white;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.table-container table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1em;
+}
+
+.table-container th,
+.table-container td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.table-container th {
+    background-color: #f4f4f4;
+    color: #333;
+    font-weight: bold;
+}
+
+.table-container tr:hover {
+    background-color: #f1f1f1;
+}
+
+.edit-btn,
+.delete-btn {
+    padding: 8px 12px;
+    margin: 0 5px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    color: white;
+    font-size: 0.9em;
+    transition: background-color 0.3s ease;
+}
+
+.edit-btn {
+    background-color: #007bff;
+}
+
+.edit-btn:hover {
+    background-color: #0056b3;
+}
+
+.delete-btn {
+    background-color: #dc3545;
+}
+
+.delete-btn:hover {
+    background-color: #c82333;
+}
+
+.restore-btn {
+    background-color: green;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+
+.restore-btn:hover {
+    background-color: darkgreen; /* Changes color when hovered */
+} 
+
+#editUserModal, #addUserModal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 400px;
+            border-radius: 8px;
+        }
+
+        #closeEditModal, #closeModal {
+            background-color: red;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            cursor: pointer;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+
+        #editUserForm button[type="submit"], #addUserForm button[type="submit"] {
+            background-color: green;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .status-active {
+            color: green;
+            font-weight: bold;
+        }
+
+        .status-inactive {
+            color: red;
+            font-weight: bold;
+        }
+
+        #refreshButton {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            margin-right: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        #refreshButton:hover {
+            background-color: #2980b9;
+        }
+
+        #refreshButton:active {
+            background-color: #1f628d;
+        }
+
+        .form-field, .form-input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+        }
+
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+        .pagination {
+    position: absolute;
+    right: 20px;
+    margin-top: 10px;
+}

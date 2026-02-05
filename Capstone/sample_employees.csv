@@ -1,0 +1,4 @@
+Employee Number,Name,Position,Status,Basic Pay,SSS,Pag-Ibig,PhilHealth,Other Deduction
+E001,Juan Dela Cruz,Manager,Active,25000,1200,200,500,100
+E002,Maria Santos,Clerk,Inactive,15000,600,100,300,50
+E003,Pedro Reyes,Technician,Active,18000,800,150,400,75

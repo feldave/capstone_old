@@ -1,0 +1,441 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Host: 127.0.0.1
+-- Generation Time: Dec 03, 2025 at 11:27 AM
+-- Server version: 10.4.32-MariaDB
+-- PHP Version: 8.0.30
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Database: `payroll_management`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `admin`
+--
+
+CREATE TABLE `admin` (
+  `id` varchar(255) NOT NULL,
+  `username` varchar(50) NOT NULL,
+  `password` varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `attendance`
+--
+
+CREATE TABLE `attendance` (
+  `id` int(11) NOT NULL,
+  `employee_number` varchar(50) NOT NULL,
+  `date` date NOT NULL,
+  `time_in` time DEFAULT NULL,
+  `time_out` time DEFAULT NULL,
+  `status` enum('Present','Absent') DEFAULT 'Present',
+  `face_image_data` text DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `attendance`
+--
+
+INSERT INTO `attendance` (`id`, `employee_number`, `date`, `time_in`, `time_out`, `status`, `face_image_data`, `created_at`, `updated_at`) VALUES
+(1, '2024001', '2025-08-30', '06:37:34', '06:38:08', 'Present', NULL, '2025-08-30 04:37:34', '2025-08-30 04:38:08'),
+(2, '2024003', '2025-08-30', '06:53:47', '07:21:19', 'Present', NULL, '2025-08-30 04:53:47', '2025-08-30 05:21:19'),
+(3, '2024006', '2025-08-30', '07:23:20', '07:24:31', 'Present', NULL, '2025-08-30 05:23:20', '2025-08-30 05:24:31'),
+(4, '2024009', '2025-08-30', '07:24:58', '07:27:59', 'Present', NULL, '2025-08-30 05:24:58', '2025-08-30 05:27:59'),
+(5, '2024012', '2025-08-30', '07:32:51', '13:54:25', 'Present', NULL, '2025-08-30 05:32:51', '2025-08-30 05:54:25'),
+(6, '2024011', '2025-08-30', '13:55:33', '13:56:04', 'Present', NULL, '2025-08-30 05:55:33', '2025-08-30 05:56:04'),
+(7, '2024004', '2025-08-30', '13:58:09', '13:58:43', 'Present', NULL, '2025-08-30 05:58:10', '2025-08-30 05:58:43'),
+(8, '2024013', '2025-08-30', '18:10:00', '20:00:09', 'Present', NULL, '2025-08-30 10:10:00', '2025-08-30 12:00:09'),
+(9, '2024013', '2025-08-31', '08:42:17', NULL, 'Present', NULL, '2025-08-31 00:42:17', '2025-08-31 00:42:17'),
+(10, '2024014', '2025-08-31', '08:49:05', '09:49:49', 'Present', NULL, '2025-08-31 00:49:05', '2025-08-31 00:52:01'),
+(11, '2024015', '2025-08-31', '16:52:00', '20:52:44', 'Present', NULL, '2025-08-31 08:52:00', '2025-08-31 08:53:44'),
+(12, '2024004', '2025-08-31', '16:56:46', '16:56:49', 'Present', NULL, '2025-08-31 08:56:46', '2025-08-31 08:56:49'),
+(13, '2024015', '2025-09-05', '13:32:28', '13:32:32', 'Present', NULL, '2025-09-05 05:32:28', '2025-09-05 05:32:32'),
+(14, '2024015', '2025-09-13', '08:12:03', '08:12:07', 'Present', NULL, '2025-09-13 00:12:03', '2025-09-13 00:12:07'),
+(15, '2024015', '2025-09-24', '15:41:31', '15:41:33', 'Present', NULL, '2025-09-24 07:41:31', '2025-09-24 07:41:33'),
+(16, '2024015', '2025-11-21', '08:49:18', '18:50:42', 'Present', NULL, '2025-11-21 00:49:18', '2025-11-21 01:48:31'),
+(17, '2024015', '2025-11-14', '09:10:00', '18:19:00', 'Present', NULL, '2025-11-21 02:53:10', '2025-11-21 02:53:10'),
+(18, '2024015', '2025-11-15', '09:10:00', '18:10:00', 'Present', NULL, '2025-11-21 02:53:34', '2025-11-21 02:53:34'),
+(19, '2024016', '2025-11-27', '14:12:13', '15:22:19', 'Present', NULL, '2025-11-27 06:12:13', '2025-11-27 07:22:19'),
+(20, '2024014', '2025-11-27', '15:23:46', '15:23:48', 'Present', NULL, '2025-11-27 07:23:46', '2025-11-27 07:23:48'),
+(21, '2024004', '2025-11-27', '15:24:10', NULL, 'Present', NULL, '2025-11-27 07:24:10', '2025-11-27 07:24:10'),
+(22, '2024018', '2025-11-27', '15:27:33', NULL, 'Present', NULL, '2025-11-27 07:27:33', '2025-11-27 07:27:33'),
+(23, '2024019', '2025-11-27', '15:34:59', '12:00:00', 'Present', NULL, '2025-11-27 07:34:59', '2025-11-27 09:02:42');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `employees`
+--
+
+CREATE TABLE `employees` (
+  `employee_number` int(11) NOT NULL,
+  `username` varchar(50) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `name` varchar(100) NOT NULL,
+  `position` varchar(100) NOT NULL,
+  `status` varchar(20) NOT NULL,
+  `is_deleted` tinyint(1) DEFAULT 0,
+  `dob` date DEFAULT NULL,
+  `age` int(11) NOT NULL,
+  `basic_pay` decimal(10,2) NOT NULL DEFAULT 0.00,
+  `sss` decimal(10,2) NOT NULL DEFAULT 0.00,
+  `pag_ibig` decimal(10,2) NOT NULL DEFAULT 0.00,
+  `other_deduction` decimal(10,2) NOT NULL DEFAULT 0.00,
+  `face_encoding` text DEFAULT NULL,
+  `face_image_path` varchar(255) DEFAULT NULL,
+  `philhealth` decimal(10,2) NOT NULL DEFAULT 0.00,
+  `face_registered_at` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `employees`
+--
+
+INSERT INTO `employees` (`employee_number`, `username`, `password`, `name`, `position`, `status`, `is_deleted`, `dob`, `age`, `basic_pay`, `sss`, `pag_ibig`, `other_deduction`, `face_encoding`, `face_image_path`, `philhealth`, `face_registered_at`) VALUES
+(2024001, 'Dandei24', '$2y$10$gmkEvxSg8PqFHgTM8Vak8Ohg1cDbnw5.sdD0yXB7.5PqJvY/MfSHa', 'Dan Deither P. Eran', 'Registrar', 'Active', 0, '2004-01-24', 20, 600.00, 200.00, 100.00, 0.00, NULL, NULL, 200.00, NULL),
+(2024002, 'Richelle14', '$2y$10$oVVK1nJb6To0zsqaYEGbpu76f/Ddf6NhIemVHcPRtN5h6K6.7iTte', 'Richelle Mae Tiwanac', 'Nurse', 'Active', 0, '2004-04-14', 20, 0.00, 0.00, 0.00, 0.00, NULL, NULL, 0.00, NULL),
+(2024003, 'Daniel6', '$2y$10$D26V2F93zW7zO4KJIGLzDu6zNZyOKxmyh3t2VbXzv43YQoMY4o2nK', 'Daniel Y. Sollano', 'IT', 'Active', 0, '2003-02-06', 21, 435.00, 100.00, 100.00, 0.00, NULL, NULL, 100.00, NULL),
+(2024004, 'Feldave8', '$2y$10$dwKw3qmzCBstt.AIh5nE3.hOUYpg73SIgS3wGqYhW0WiktZrTvsKe', 'Feldave Enolpe', 'Guard', 'Active', 0, '2003-03-08', 21, 500.00, 500.00, 400.00, 90.00, '{\\\"encoding\\\":[0.5488342329606486,-0.907884134214761,-0.8446350410491499,-0.5732817214804404,-0.34228624279899567,-0.1565883073286347,0.7456257051514223,0.3241603653661913,-0.7166263290743808,-0.18866207182080275,0.3315954002825301,0.08238846728475058,-0.638999925172085,0.14593153267657977,-0.24208620413381787,-0.20131502525502487,0.03439629391874721,-0.7457182977216996,0.11104182420820985,0.5006273823602561,-0.7150994741035464,0.4813993815227562,-0.3805320648131518,-0.09245383087989856,0.3364871893531667,0.9524433974356701,0.5268439218202594,-0.9740223345976855,0.6830821254552486,-0.07040461641530005,-0.9229648929908916,-0.7343470182953633,0.872141067400314,-0.229839161771501,0.24091865483516184,-0.845229164183527,-0.513757777267499,-0.3182984639888571,-0.2663013445373492,0.14075698766281053,-0.7006979196943726,0.475184210202668,-0.8679939410919857,0.8284512220330325,-0.5267923413873725,0.8755631805788375,-0.498410809130055,0.1470573274017548,-0.9579143901148137,-0.49296883554814586,-0.8983644763678136,0.6416420040385011,0.5366258878036694,0.8478829805612451,0.32822907176240634,0.3846828860457443,-0.17462862785064126,-0.3274143798638498,0.6758947160020325,-0.9696353846905146,-0.2448310007709802,-0.3078371921313925,-0.8502223090240961,-0.8435977998015964,0.8119184679959051,-0.6270108555093112,0.926004468310085,-0.02687391106789261,-0.06668710941909484,0.8992805414680536,0.8626149688179343,0.06876744864309425,-0.7202121564503157,-0.17906528521598908,-0.4367315742511204,-0.9715275441644549,-0.8886546436791736,0.7022230215592853,-0.06910595249423301,-0.5333591499391341,0.007601451493793654,0.05731397502579627,0.2626766322078615,-0.5831360634668334,0.7035012978911026,-0.6377580752228107,-0.09632097931855998,-0.09479566088836289,0.878858074575285,-0.07799578676466412,-0.4957383210359205,-0.3668395508834126,0.5281095077293143,-0.2506521218725548,-0.4346869399893518,-0.3137530680961693,-0.9206828869145793,0.22848671749949023,0.9536427082807797,0.3399974821759515,0.3157043401048485,-0.09603346851924743,0.5738544637922411,-0.2842421817019509,-0.750716078090994,0.9976655801541705,-0.5784857667191854,0.031089374553479487,0.7324975540857506,-0.1499719145165126,-0.8694678230863613,-0.1365773501006058,0.9827624596471676,-0.7410171754541486,0.2999795624369441,0.11654449408999357,0.39573183111530885,0.31843938358076707,-0.9960107552779336,0.42447450578534074,-0.8089643282434329,-0.64793216883053,-0.5210919303951451,0.9437927644256794,-0.7882624828422036,-0.07355389999525697,-0.7768732449016784,0.6727015338893199],\\\"timestamp\\\":\\\"2025-11-27T03:06:06.923Z\\\",\\\"version\\\":\\\"1.0\\\"}', 'uploads/face_images/face_2024004_1764212767.jpeg', 3.00, NULL),
+(2024005, 'Brian28', '$2y$10$JnOiBSd19Ao1WGfqPlRqxuDDCqXlXNxKvZs38b71ac2VC7hIgF/ae', 'Brian James Macol', 'Head Guard', 'Inactive', 0, '2003-10-28', 21, 0.00, 0.00, 0.00, 0.00, NULL, NULL, 0.00, NULL),
+(2024006, 'sadboi', '$2y$10$Ot7vQr0Wv.GzYjFOwu1QQOPyndmR/TrHOCrDJh7EuGRigEgEW/e3q', 'sad boy for life', 'IT PROF', 'Active', 0, '2003-03-08', 22, 0.00, 0.00, 0.00, 0.00, NULL, NULL, 0.00, NULL),
+(2024007, 'ako paba', '$2y$10$Y7.RhQTKw3hutZ.jf.khNODzgWXHueUg.RO3JTQmrUVYuTYU6wFBO', 'ako paba', 'Registrar', 'Inactive', 0, '2003-03-08', 22, 0.00, 0.00, 0.00, 0.00, NULL, NULL, 0.00, NULL),
+(2024008, 'MahalinMoNamanAko', '$2y$10$1egcbtXbglEU7wTebzGlf.e7DJ7hvkugtvCzxS5wfgYq9V20jf/ky', 'mahalin mo naman ako', 'Registrar', 'Active', 0, '2003-03-03', 22, 0.00, 0.00, 0.00, 0.00, NULL, NULL, 0.00, NULL),
+(2024009, 'JohnDoe', '$2y$10$uWtXof1n5gILp9B9ZGaAsemn9V6381hzOKr4q8LC5cl4W30S/j86e', 'John Doe', 'IT PROF', 'Active', 1, '2003-03-03', 22, 0.00, 0.00, 0.00, 0.00, NULL, NULL, 0.00, NULL),
+(2024010, 'ako akong kuan', '$2y$10$a5Y7PRzdRwwiQie6zGy/LeszzossDl307f2cVymA9yezPV7uFgDaG', 'ako akong kuan', 'Registrar', 'Active', 1, '2003-03-03', 22, 0.00, 0.00, 0.00, 0.00, NULL, NULL, 0.00, NULL),
+(2024011, 'thi love by maroon 5', '$2y$10$Ht8NPUGBVH2sL4j3CAQ/1.4mSlGORNrTtc8MU0P5Xp6FRxmyJ0Xs.', 'this love by maroon 5', 'Registrar', 'Active', 0, '2003-03-03', 22, 0.00, 0.00, 0.00, 0.00, NULL, NULL, 0.00, NULL),
+(2024012, '', '', 'Pedro Reyes', 'Technician', 'Active', 0, NULL, 0, 18000.00, 800.00, 0.00, 75.00, NULL, NULL, 400.00, NULL),
+(2024013, 'felix', '$2y$10$otcDzsbxZ8MB6LSJ8f84guxR7I0svTpUtI7Ydrd0QJxeXio37Dp7y', 'felix enolpeee', 'IT PROF', 'Active', 0, '2003-03-08', 22, 500.00, 0.00, 0.00, 0.00, NULL, NULL, 0.00, NULL),
+(2024014, 'davorah', '$2y$10$JCaajU.mRHuJzjD0/DsAC.KZ1mRgvII9ynQJgrEyhvVfYbvAXFyXu', 'devorah enolpe', 'Registrar', 'Active', 1, '1980-07-10', 45, 500.00, 0.00, 0.00, 0.00, '{\\\"encoding\\\":[-0.5363463638712005,0.13933204070021232,-0.641161077297125,0.7120626933148917,0.31882867032860207,-0.9570726243941401,-0.9521888087647332,0.7705006320022076,-0.5935082877732711,0.5460522356344344,-0.6530351959670642,0.7093525410172277,-0.014712444765398569,-0.8884435495461058,-0.27261872845542445,0.4549827365020944,-0.838637363624005,0.19294815339357374,0.2747507535325435,0.7867128543241848,-0.5305763524439602,0.3045829519175798,-0.08227159122608141,-0.06729420563346333,0.7698085015433132,0.25421576703087356,-0.559958820870343,-0.8039413674218852,0.7595967654535916,-0.9783759164605021,0.0527304161852733,0.2051043792010192,-0.2890428826225371,0.46876418334589665,-0.3770562030977298,0.5330746691010124,0.15647867275559602,0.148830118764663,-0.3569237390913331,-0.4255310214762671,0.4650065008217015,0.9075563011276906,-0.9981493208794032,-0.2961679268583486,-0.004041160165022983,0.9710003967813925,0.8528193068751548,0.8022940082629764,0.9917743107464385,0.4972807540509241,-0.6555129463792047,-0.6563180161053994,0.7356059195506912,-0.9565928128005228,0.7897582637985179,0.6109881835736488,-0.2684122412222305,-0.9714847652126608,-0.9579798324191917,-0.7504142586748725,0.7899300111595313,-0.4757805522826293,0.645925153658222,-0.4713976810552536,0.8625797027993247,0.15574508736287362,0.6069938393473111,0.4201948452621853,0.07915137926677929,-0.627791866377098,0.10675743984503128,-0.04377035012537234,0.2591117237658509,0.6127641397771799,0.6898018634484298,0.24758351741447537,0.768679057828378,0.2307026091269404,-0.5540239150059874,0.5135611045920392,-0.12500009747459662,0.09159163197433284,-0.21464812685504753,0.9866242571403763,0.5468815237387439,0.5403959726761436,-0.3899230237710969,0.6938331909021014,0.35605817595065137,-0.049896705196938784,-0.35245405982619404,0.010422865087689193,0.17375451842507283,0.7590680031615822,0.6707028474669636,0.3495573031792365,-0.7044698328679952,0.9374765144415815,0.9404549992629145,0.16263094107487208,0.5282372675599483,-0.9233588292150436,-0.707139269280687,0.3958717864913701,0.9973982353601223,0.05920285971116024,-0.8394400061068037,-0.6600611874687885,-0.46599519687701996,0.8275793848713626,-0.3290779662028043,0.046726042366950216,-0.6883800104529563,-0.7129472432197363,0.4517900296825159,-0.38945512166356955,0.35438069205780987,0.9660222761918178,-0.7089887971334417,-0.8880117379138399,0.6740145656966239,-0.5054259529646621,-0.5603516536713029,0.05041287665740568,-0.5614095362467717,0.6600063835908163,0.12330231402491787,-0.06500836078095507],\\\"timestamp\\\":\\\"2025-11-27T03:57:32.203Z\\\",\\\"version\\\":\\\"1.0\\\"}', 'uploads/face_images/face_2024014_1764215852.jpeg', 0.00, NULL),
+(2024015, 'glydel', '$2y$10$V32/ttK0bXkoW3GNsmNdHus0z7OmOQsPBi1aSApnMha5J8v5jycKW', 'glydel', 'Registrar', 'Active', 0, '2004-01-06', 21, 600.00, 0.00, 0.00, 0.00, NULL, NULL, 0.00, NULL),
+(2024016, 'Admin1', '$2y$10$xVfR0SsiRnU1jJLpQ46tD.9SGEHsX8jbIkbO4j7xccgBEyqSeUgHy', 'Dave Fel', 'Registrar', 'Active', 1, '2000-03-08', 25, 500.00, 0.00, 0.00, 0.00, '{\\\"encoding\\\":[-0.04656494540007072,-0.3265866951529428,0.8577045816385485,0.609353652239329,-0.30193222181572277,0.7716289669113323,-0.5024450978333892,0.15135605466118918,0.8288891975866941,0.692263753948478,0.7817523093744836,-0.0874201578441216,0.9042528601197763,-0.9262233842159049,0.6534216789737417,0.08060701239413515,-0.7198256308368676,0.4215312269279341,-0.67472702307446,-0.29499989150268524,0.21816489887375168,0.942020946436612,-0.5288623876732201,0.4860547733749221,0.9053052529652308,-0.35096809382461935,0.162849713271084,0.12893017315791466,0.6045097794562275,-0.3105983679483024,-0.49026612529819813,-0.9300954174758109,0.9081663470232126,-0.6837771342037136,-0.47222003360701925,-0.16428613564063022,0.9039609085377571,0.6294222565955712,-0.727416752139014,0.5362253699844899,0.8737213700711013,0.7086186276320079,0.8174659886889628,-0.29574384521510355,0.569674129062673,0.817417735639218,-0.7428419584150829,0.013425657511565436,0.7908864658346115,0.9944969674387112,-0.2293778724711859,-0.5073529156822698,0.37978146708409644,0.594240013058595,0.2515277534205689,-0.3775922921150645,0.6577287275904713,0.3241482255053778,-0.8900853513175027,0.26686346647086556,-0.10574631935758716,-0.9623699592809054,-0.01938532745732191,-0.7540151121444614,-0.6140903647831946,-0.4392377344264031,0.6619040091574737,0.19873548490488746,-0.47368477416231447,0.028562152328614365,-0.64557983200798,-0.8279743855856705,-0.7706880215435874,-0.12642922572615078,0.6803752534233718,-0.7194593891645287,0.08669531336236891,-0.4093580512184427,-0.8826201413580896,-0.49698686134450853,-0.11347502645571295,0.10482161906033993,0.937064181906567,-0.4260525219858313,-0.12975577834432528,-0.24394720156328242,0.15720095833719672,-0.6144717284406558,0.7317644291831993,0.8523929136928416,0.6139950735022441,-0.06947008837643942,0.8580420802789936,-0.052072313053193486,0.8658238596507568,-0.5258866146574859,-0.6135185034772899,-0.5731295985599445,0.15007485908491658,0.31377412169066554,0.5788211683200963,-0.8153110839307909,-0.11400945776630711,-0.9176644270699787,0.844289682748373,0.9814284099532913,-0.9139294377144747,0.34932931715422866,-0.4785969508246706,-0.4545651265825763,0.8749305983660762,-0.07734278197855726,-0.23493529107521094,-0.8755223526571343,-0.8238440821326067,-0.7213546682321805,0.3072003298027144,-0.06567050202044022,0.03615720981508819,-0.3327928424127189,-0.20280367899555807,0.8698782587516434,0.23929335917549688,0.49299765216598046,-0.9394571717006264,-0.5811320420162747,0.9780354044158284,-0.2557552830031433],\\\"timestamp\\\":\\\"2025-11-27T03:48:38.420Z\\\",\\\"version\\\":\\\"1.0\\\"}', 'uploads/face_images/face_2024016_1764215332.jpeg', 0.00, NULL),
+(2024017, 'wail', '$2y$10$Hhis7f8h351KYfDMZH2dg.LRS7ziOQh8FoF81eoCH5z1wuYzHB5Ke', 'wail', 'Registrar', 'Active', 1, '2004-01-06', 21, 500.00, 0.00, 0.00, 0.00, NULL, 'uploads/face_images/2024017_face.jpeg', 0.00, NULL),
+(2024018, 'patens', '$2y$10$1MZat8xvFau4jBIruJc8heItVcX/.l6QFGwh3Q4zqlrR9BjIPeqJa', 'patens', 'Guard', 'Active', 1, '2000-03-03', 25, 500.00, 0.00, 0.00, 0.00, NULL, 'uploads/face_images/2024018_face.jpeg', 0.00, NULL),
+(2024019, 'testing', '$2y$10$ZyAk8C.SX3ngRFM9EhEadeKiDJ9fmngCqJKzskxRUzTZyZ1SLtTU6', 'testing rani', 'Guard', 'Active', 0, '2000-03-03', 25, 500.00, 0.00, 0.00, 0.00, NULL, 'uploads/face_images/2024019_face.jpeg', 0.00, NULL),
+(2024020, 'testingf', '$2y$10$QZXKq8KSM2dqptnnJ0o0Huh/k5JUDqpvSQg/8q3/pHOhU8kpuLQuG', 'felix', 'Guard', 'Active', 0, '2000-03-03', 25, 500.00, 0.00, 0.00, 0.00, NULL, 'uploads/face_images/2024020_face.png', 0.00, NULL),
+(2024021, 'testinga', '$2y$10$Gggr5VBn4X/tktW.sRnNwe5MOJQp0JmiIvY1KCig2ZiEnuXPdeOyy', 'awdaw', 'Guard', 'Active', 0, '2000-03-03', 25, 500.00, 0.00, 0.00, 0.00, NULL, 'uploads/face_images/2024021_face.jpeg', 0.00, NULL),
+(2024022, 'testingee', '$2y$10$U4rk4882/qaYGCHDvjtbh.R9Dhz0uBIKw6bOWt51O4RtOWpUVyZ/K', 'dwdadw', 'IT PROF', 'Active', 0, '2000-02-02', 25, 100.00, 0.00, 0.00, 0.00, NULL, 'uploads/face_images/2024022_face.png', 0.00, NULL),
+(2024023, 'testingwwwww', '$2y$10$0UaTAp7Z3xvWOgjEzvm3VeNyyQJ7l0Y29j6G4N3CCZg1D0wSZrLdm', 'wwafwaa', 'IT PROF', 'Active', 0, '2000-02-02', 25, 100.00, 0.00, 0.00, 0.00, NULL, 'uploads/face_images/2024023_face.jpeg', 0.00, NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `employee_days`
+--
+
+CREATE TABLE `employee_days` (
+  `id` int(11) NOT NULL,
+  `employee_number` int(11) NOT NULL,
+  `day` int(11) NOT NULL,
+  `status` varchar(20) NOT NULL,
+  `time_in` time NOT NULL,
+  `time_out` time NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `employee_days`
+--
+
+INSERT INTO `employee_days` (`id`, `employee_number`, `day`, `status`, `time_in`, `time_out`) VALUES
+(404, 2024001, 1, 'Holiday', '00:00:00', '00:00:00'),
+(405, 2024001, 2, 'Holiday', '00:00:00', '00:00:00'),
+(406, 2024001, 3, 'Weekend', '00:00:00', '00:00:00'),
+(407, 2024001, 4, 'Weekday', '08:00:00', '16:00:00'),
+(408, 2024001, 5, 'Weekday', '08:00:00', '16:00:00'),
+(409, 2024001, 6, 'Weekday', '08:00:00', '16:00:00'),
+(410, 2024001, 7, 'Weekday', '08:00:00', '16:00:00'),
+(411, 2024001, 8, 'Weekday', '08:00:00', '16:00:00'),
+(412, 2024001, 9, 'Weekend', '00:00:00', '00:00:00'),
+(413, 2024001, 10, 'Weekend', '00:00:00', '00:00:00'),
+(414, 2024001, 11, 'Weekday', '08:00:00', '17:00:00'),
+(415, 2024001, 12, 'Weekday', '08:00:00', '16:00:00'),
+(416, 2024001, 13, 'Not Applicable', '00:00:00', '00:00:00'),
+(417, 2024001, 14, 'Not Applicable', '00:00:00', '00:00:00'),
+(418, 2024001, 15, 'Not Applicable', '00:00:00', '00:00:00'),
+(419, 2024001, 16, 'Not Applicable', '00:00:00', '00:00:00'),
+(420, 2024001, 17, 'Not Applicable', '00:00:00', '00:00:00'),
+(421, 2024001, 18, 'Not Applicable', '00:00:00', '00:00:00'),
+(422, 2024001, 19, 'Not Applicable', '00:00:00', '00:00:00'),
+(423, 2024001, 20, 'Not Applicable', '00:00:00', '00:00:00'),
+(424, 2024001, 21, 'Not Applicable', '00:00:00', '00:00:00'),
+(425, 2024001, 22, 'Not Applicable', '00:00:00', '00:00:00'),
+(426, 2024001, 23, 'Not Applicable', '00:00:00', '00:00:00'),
+(427, 2024001, 24, 'Not Applicable', '00:00:00', '00:00:00'),
+(428, 2024001, 25, 'Not Applicable', '00:00:00', '00:00:00'),
+(429, 2024001, 26, 'Not Applicable', '00:00:00', '00:00:00'),
+(430, 2024001, 27, 'Not Applicable', '00:00:00', '00:00:00'),
+(431, 2024001, 28, 'Not Applicable', '00:00:00', '00:00:00'),
+(432, 2024001, 29, 'Not Applicable', '00:00:00', '00:00:00'),
+(433, 2024001, 30, 'Not Applicable', '00:00:00', '00:00:00'),
+(434, 2024001, 31, 'Not Applicable', '00:00:00', '00:00:00'),
+(435, 2024003, 1, 'Working Holiday', '08:00:00', '17:30:00'),
+(436, 2024003, 2, 'Weekday', '08:00:00', '18:30:00'),
+(437, 2024003, 3, 'Weekday', '08:00:00', '14:20:00'),
+(438, 2024003, 4, 'Weekend', '00:00:00', '00:00:00'),
+(439, 2024003, 5, 'Weekend', '16:20:00', '21:20:00'),
+(440, 2024003, 6, 'Not Applicable', '00:00:00', '00:00:00'),
+(441, 2024003, 7, 'Not Applicable', '00:00:00', '00:00:00'),
+(442, 2024003, 8, 'Not Applicable', '00:00:00', '00:00:00'),
+(443, 2024003, 9, 'Not Applicable', '00:00:00', '00:00:00'),
+(444, 2024003, 10, 'Not Applicable', '00:00:00', '00:00:00'),
+(445, 2024003, 11, 'Not Applicable', '00:00:00', '00:00:00'),
+(446, 2024003, 12, 'Not Applicable', '00:00:00', '00:00:00'),
+(447, 2024003, 13, 'Not Applicable', '00:00:00', '00:00:00'),
+(448, 2024003, 14, 'Not Applicable', '00:00:00', '00:00:00'),
+(449, 2024003, 15, 'Not Applicable', '00:00:00', '00:00:00'),
+(450, 2024003, 16, 'Not Applicable', '00:00:00', '00:00:00'),
+(451, 2024003, 17, 'Not Applicable', '00:00:00', '00:00:00'),
+(452, 2024003, 18, 'Not Applicable', '00:00:00', '00:00:00'),
+(453, 2024003, 19, 'Not Applicable', '00:00:00', '00:00:00'),
+(454, 2024003, 20, 'Not Applicable', '00:00:00', '00:00:00'),
+(455, 2024003, 21, 'Not Applicable', '00:00:00', '00:00:00'),
+(456, 2024003, 22, 'Not Applicable', '00:00:00', '00:00:00'),
+(457, 2024003, 23, 'Not Applicable', '00:00:00', '00:00:00'),
+(458, 2024003, 24, 'Not Applicable', '00:00:00', '00:00:00'),
+(459, 2024003, 25, 'Not Applicable', '00:00:00', '00:00:00'),
+(460, 2024003, 26, 'Not Applicable', '00:00:00', '00:00:00'),
+(461, 2024003, 27, 'Not Applicable', '00:00:00', '00:00:00'),
+(462, 2024003, 28, 'Not Applicable', '00:00:00', '00:00:00'),
+(463, 2024003, 29, 'Not Applicable', '00:00:00', '00:00:00'),
+(464, 2024003, 30, 'Not Applicable', '00:00:00', '00:00:00'),
+(465, 2024003, 31, 'Not Applicable', '00:00:00', '00:00:00'),
+(466, 2024011, 1, 'Not Applicable', '00:00:00', '00:00:00'),
+(467, 2024011, 2, 'Not Applicable', '00:00:00', '00:00:00'),
+(468, 2024011, 3, 'Not Applicable', '00:00:00', '00:00:00'),
+(469, 2024011, 4, 'Not Applicable', '00:00:00', '00:00:00'),
+(470, 2024011, 5, 'Not Applicable', '00:00:00', '00:00:00'),
+(471, 2024011, 6, 'Not Applicable', '00:00:00', '00:00:00'),
+(472, 2024011, 7, 'Not Applicable', '00:00:00', '00:00:00'),
+(473, 2024011, 8, 'Not Applicable', '00:00:00', '00:00:00'),
+(474, 2024011, 9, 'Not Applicable', '00:00:00', '00:00:00'),
+(475, 2024011, 10, 'Not Applicable', '00:00:00', '00:00:00'),
+(476, 2024011, 11, 'Not Applicable', '00:00:00', '00:00:00'),
+(477, 2024011, 12, 'Not Applicable', '00:00:00', '00:00:00'),
+(478, 2024011, 13, 'Not Applicable', '00:00:00', '00:00:00'),
+(479, 2024011, 14, 'Not Applicable', '00:00:00', '00:00:00'),
+(480, 2024011, 15, 'Not Applicable', '00:00:00', '00:00:00'),
+(481, 2024011, 16, 'Not Applicable', '00:00:00', '00:00:00'),
+(482, 2024011, 17, 'Not Applicable', '00:00:00', '00:00:00'),
+(483, 2024011, 18, 'Not Applicable', '00:00:00', '00:00:00'),
+(484, 2024011, 19, 'Not Applicable', '00:00:00', '00:00:00'),
+(485, 2024011, 20, 'Not Applicable', '00:00:00', '00:00:00'),
+(486, 2024011, 21, 'Not Applicable', '00:00:00', '00:00:00'),
+(487, 2024011, 22, 'Not Applicable', '00:00:00', '00:00:00'),
+(488, 2024011, 23, 'Not Applicable', '00:00:00', '00:00:00'),
+(489, 2024011, 24, 'Not Applicable', '00:00:00', '00:00:00'),
+(490, 2024011, 25, 'Not Applicable', '00:00:00', '00:00:00'),
+(491, 2024011, 26, 'Not Applicable', '00:00:00', '00:00:00'),
+(492, 2024011, 27, 'Not Applicable', '00:00:00', '00:00:00'),
+(493, 2024011, 28, 'Not Applicable', '00:00:00', '00:00:00'),
+(494, 2024011, 29, 'Not Applicable', '00:00:00', '00:00:00'),
+(495, 2024011, 30, 'Not Applicable', '00:00:00', '00:00:00'),
+(496, 2024011, 31, 'Not Applicable', '00:00:00', '00:00:00'),
+(497, 2024012, 1, 'Not Applicable', '00:00:00', '00:00:00'),
+(498, 2024012, 2, 'Not Applicable', '00:00:00', '00:00:00'),
+(499, 2024012, 3, 'Not Applicable', '00:00:00', '00:00:00'),
+(500, 2024012, 4, 'Not Applicable', '00:00:00', '00:00:00'),
+(501, 2024012, 5, 'Not Applicable', '00:00:00', '00:00:00'),
+(502, 2024012, 6, 'Not Applicable', '00:00:00', '00:00:00'),
+(503, 2024012, 7, 'Not Applicable', '00:00:00', '00:00:00'),
+(504, 2024012, 8, 'Not Applicable', '00:00:00', '00:00:00'),
+(505, 2024012, 9, 'Not Applicable', '00:00:00', '00:00:00'),
+(506, 2024012, 10, 'Not Applicable', '00:00:00', '00:00:00'),
+(507, 2024012, 11, 'Not Applicable', '00:00:00', '00:00:00'),
+(508, 2024012, 12, 'Not Applicable', '00:00:00', '00:00:00'),
+(509, 2024012, 13, 'Not Applicable', '00:00:00', '00:00:00'),
+(510, 2024012, 14, 'Not Applicable', '00:00:00', '00:00:00'),
+(511, 2024012, 15, 'Not Applicable', '00:00:00', '00:00:00'),
+(512, 2024012, 16, 'Not Applicable', '00:00:00', '00:00:00'),
+(513, 2024012, 17, 'Not Applicable', '00:00:00', '00:00:00'),
+(514, 2024012, 18, 'Not Applicable', '00:00:00', '00:00:00'),
+(515, 2024012, 19, 'Not Applicable', '00:00:00', '00:00:00'),
+(516, 2024012, 20, 'Not Applicable', '00:00:00', '00:00:00'),
+(517, 2024012, 21, 'Not Applicable', '00:00:00', '00:00:00'),
+(518, 2024012, 22, 'Not Applicable', '00:00:00', '00:00:00'),
+(519, 2024012, 23, 'Not Applicable', '00:00:00', '00:00:00'),
+(520, 2024012, 24, 'Not Applicable', '00:00:00', '00:00:00'),
+(521, 2024012, 25, 'Not Applicable', '00:00:00', '00:00:00'),
+(522, 2024012, 26, 'Not Applicable', '00:00:00', '00:00:00'),
+(523, 2024012, 27, 'Not Applicable', '00:00:00', '00:00:00'),
+(524, 2024012, 28, 'Not Applicable', '00:00:00', '00:00:00'),
+(525, 2024012, 29, 'Not Applicable', '00:00:00', '00:00:00'),
+(526, 2024012, 30, 'Not Applicable', '00:00:00', '00:00:00'),
+(527, 2024012, 31, 'Not Applicable', '00:00:00', '00:00:00');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `employee_time_logs`
+--
+
+CREATE TABLE `employee_time_logs` (
+  `id` int(11) NOT NULL,
+  `employee_number` varchar(50) NOT NULL,
+  `day` date NOT NULL,
+  `time_in` time DEFAULT NULL,
+  `time_out` time DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `face_verification_logs`
+--
+
+CREATE TABLE `face_verification_logs` (
+  `id` int(11) NOT NULL,
+  `employee_number` varchar(50) NOT NULL,
+  `success` tinyint(1) NOT NULL,
+  `confidence` decimal(5,2) NOT NULL,
+  `verification_time` datetime NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `users`
+--
+
+CREATE TABLE `users` (
+  `id` int(11) NOT NULL,
+  `username` varchar(50) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `profile_pic` varchar(255) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `users`
+--
+
+INSERT INTO `users` (`id`, `username`, `password`, `profile_pic`) VALUES
+(1, 'john', 'password123', NULL),
+(2, 'jane', 'password456', NULL),
+(3, 'admin', 'adminpass', NULL),
+(2024001, 'Employee01', '$2y$10$Z4TVJm3pi.mpc6dN1Pe3qu.LLtVe.iQjPkR0KH5WlJa1PdillBkhO', 'uploads/profile_2024001.jpg');
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `admin`
+--
+ALTER TABLE `admin`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `attendance`
+--
+ALTER TABLE `attendance`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `employees`
+--
+ALTER TABLE `employees`
+  ADD PRIMARY KEY (`employee_number`),
+  ADD UNIQUE KEY `username` (`username`);
+
+--
+-- Indexes for table `employee_days`
+--
+ALTER TABLE `employee_days`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `employee_number` (`employee_number`);
+
+--
+-- Indexes for table `employee_time_logs`
+--
+ALTER TABLE `employee_time_logs`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `unique_employee_day` (`employee_number`,`day`);
+
+--
+-- Indexes for table `face_verification_logs`
+--
+ALTER TABLE `face_verification_logs`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_employee_number` (`employee_number`),
+  ADD KEY `idx_verification_time` (`verification_time`);
+
+--
+-- Indexes for table `users`
+--
+ALTER TABLE `users`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `username` (`username`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `attendance`
+--
+ALTER TABLE `attendance`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
+
+--
+-- AUTO_INCREMENT for table `employees`
+--
+ALTER TABLE `employees`
+  MODIFY `employee_number` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2024053;
+
+--
+-- AUTO_INCREMENT for table `employee_days`
+--
+ALTER TABLE `employee_days`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=528;
+
+--
+-- AUTO_INCREMENT for table `employee_time_logs`
+--
+ALTER TABLE `employee_time_logs`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `face_verification_logs`
+--
+ALTER TABLE `face_verification_logs`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `users`
+--
+ALTER TABLE `users`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2024002;
+
+--
+-- Constraints for dumped tables
+--
+
+--
+-- Constraints for table `employee_days`
+--
+ALTER TABLE `employee_days`
+  ADD CONSTRAINT `employee_days_ibfk_1` FOREIGN KEY (`employee_number`) REFERENCES `employees` (`employee_number`);
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        /* Reset some default styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: white;
+            display: flex;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* Sidebar styling */
+        .sidebar {
+            background-color: #f0f0f0;
+            width: 250px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: fixed;
+            height: 100%;
+            color: #333;
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .sidebar h2 {
+            font-size: 24px;
+            margin: 0;
+        }
+
+        .sidebar hr {
+            border: none;
+            border-top: 1px solid #aaa;
+            margin: 10px 0;
+        }
+
+        .menu {
+            list-style: none;
+            flex-grow: 1;
+        }
+
+        .menu li {
+            padding: 10px 0;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .menu li a {
+            text-decoration: none;
+            color: #333;
+            transition: color 0.3s;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+        }
+
+        .menu li a:hover {
+            color: green;
+        }
+
+        .footer-menu {
+            list-style: none;
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid #aaa;
+        }
+
+        .footer-menu li {
+            margin-bottom: 10px; /* Adds space between each footer item */
+        }
+
+        .footer-menu li:last-child {
+            margin-bottom: 0; /* Removes the margin on the last item */
+        }
+
+        /* Footer menu links with green hover color */
+        .footer-menu li a {
+            text-decoration: none;
+            color: #000;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .footer-menu li a:hover {
+            color: green;
+        }
+
+        /* Dropdown menu styling */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            left: 0;
+            top: 100%;
+            background-color: #f9f9f9;
+            min-width: 200px;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+
+        .dropdown-content a {
+            color: #333;
+            padding: 10px;
+            display: block;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #ddd;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* Main content area styling */
+        .main-content {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: green;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 16px;
+        }
+
+        .time, .employee-info {
+            font-size: 16px;
+        }
+
+        .employee-info span {
+            display: block;
+        }
+
+        .content {
+            padding: 20px;
+            flex-grow: 1;
+        }
+
+        footer {
+            background-color: green;
+            color: white;
+            text-align: right;
+            padding: 10px 20px;
+            font-size: 14px;
+        }
+
+        .table-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            background-color: #f9f9f9; /* Light background for each container */
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #4CAF50; /* Green header */
+            color: white;
+        }
+
+        .line {
+            border-bottom: 2px solid #333;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .table-header {
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* Specific colors for different table containers */
+        .earnings-table-container {
+            background-color: #dff0d8; /* Light green */
+        }
+
+        .deductions-table-container {
+            background-color: #f2dede; /* Light red */
+        }
+
+        .net-pay-table-container {
+            background-color: #d9edf7; /* Light blue */
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <img src="/Capstone/Icons/Logo2.jpeg" alt="Logo" class="logo">
+            <h2>CEC - PMS</h2>
+        </div>
+        <hr>
+        <ul class="menu">
+            <li><a href="EmployeeDashboard.php"><i class="fas fa-home"></i>HOME</a></li>
+            <!-- Payroll Dropdown -->
+            <li class="dropdown">
+                <a href="#payroll"><i class="fas fa-money-check-alt"></i>PAYROLL</a>
+                <div class="dropdown-content">
+                    <a href="file:///C:/xampp/htdocs/CAPSTONE/Detailed_Payroll.html#detailed-payroll">Detailed Payroll</a>
+                    <a href="PayStub.php">Pay Stub</a>
+                </div>
+            </li>
+            <li><a href="#report"><i class="fas fa-file-alt"></i>REPORT</a></li>
+        </ul>
+        <ul class="footer-menu">
+            <li><a href="#setting"><i class="fas fa-cog"></i>SETTING</a></li>
+            <li><a href="#change-password"><i class="fas fa-lock"></i>CHANGE PASSWORD</a></li>
+            <li><a href="logout.php"><i class="fas fa-sign-out-alt"></i>LOGOUT</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <header id="header">
+            <div class="employee-info">
+                <span>EMPLOYEE NAME: John Doe</span>
+                <span>EMPLOYEE I.D: 12345</span>
+            </div>
+            <div class="time" id="time">Time: --:--:--</div>
+        </header>
+
+        <!-- Detailed Payroll Content -->
+        <div class="content">
+            <h1>Detailed Payroll -  Month of November</h1>
+
+            <h2>Total Gross</h2>
+            <div class="table-container earnings-table-container">
+                <table>
+                    <tr>
+                        <td class="table-header">BASIC PAY</td>
+                        <td class="table-header">NUMBER OF DAYS PRESENT</td>
+                        <td class="table-header">OVERTIME</td>
+                        <td class="table-header">GROSS EARNINGS</td>
+                    </tr>
+                    <tr>
+                        <td>P500.00</td>
+                        <td>20</td>
+                        <td>P150.00</td>
+                        <td>P1150.00</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="line"></div>
+
+            <h2>Contribution / Deductions</h2>
+            <div class="table-container deductions-table-container">
+                <table>
+                    <tr>
+                        <td class="table-header">SSS</td>
+                        <td class="table-header">PAG-IBIG</td>
+                        <td class="table-header">PhilHealth</td>
+                        <td class="table-header">UNDERTIME</td>
+                        <td class="table-header">TOTAL DEDUCTION</td>
+                    </tr>
+                    <tr>
+                        <td>P100.00</td>
+                        <td>P50.00</td>
+                        <td>P75.00</td>
+                        <td>P50.00</td>
+                        <td>P275.00</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="line"></div>
+
+            <h2>Net Pay Summary</h2>
+            <div class="table-container net-pay-table-container">
+                <table>
+                    <tr>
+                        <td class="table-header">TOTAL EARNINGS</td>
+                        <td class="table-header">TOTAL DEDUCTION</td>                        
+                        <td class="table-header">NET PAY</td>
+                    </tr>
+                    <tr>
+                        <td>P6131.00</td>
+                        <td>P275.00</td>
+                        <td>P5856.00</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <span>COPYRIGHT © CEC</span>
+        </footer>
+    </div>
+
+    <!-- Script for real-time clock -->
+    <script>
+        function updateTime() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('time').textContent = `Time: ${hours}:${minutes}:${seconds}`;
+        }
+
+        setInterval(updateTime, 1000);
+    </script>
+</body>
+</html>
